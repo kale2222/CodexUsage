@@ -1,44 +1,48 @@
 <img src="screenshots/app-icon.png" width="84" alt="AIUsage App 图标">
 
-# AIUsage（Codex / Gemini 余量）
+# AIUsage（订阅额度 / API 余额）
 
-一个轻量的 macOS 菜单栏工具，抬眼就能看到 **Gemini（Antigravity）** 与 **Codex** 还剩多少额度，支持在弹窗顶部一键切换服务。
+一个轻量的 macOS 菜单栏工具，抬眼就能看到 **Gemini（Antigravity）**、**Codex** 的订阅余量以及 **DeepSeek** 的 API 余额，支持在弹窗顶部分组切换服务，并随所选服务自动切换官方单色品牌标识。
 
-**[下载 macOS App · v0.1.2 预览版](https://github.com/kale2222/CodexUsage/releases/download/v0.1.2/CodexUsage-0.1.2-macOS-arm64.zip)**
+**[下载 macOS App · v0.1.3 预览版](https://github.com/kale2222/CodexUsage/releases/download/v0.1.3/CodexUsage-0.1.3-macOS-arm64.zip)**
 
 [所有版本](https://github.com/kale2222/CodexUsage/releases) · [问题反馈](https://github.com/kale2222/CodexUsage/issues)
 
-- **Gemini（Antigravity）**：显示五小时与一周余量（如 `5h 75% · 22:29`）及独立额度组（如 Claude 与 GPT 模型）；默认每 15 分钟自动刷新，打开弹窗时按需更新。
-- **Codex**：支持五小时限额（`5h 72% · 22:29`）与仅周限额（`7d 86%`）；默认约每 5 分钟自动刷新，支持手动刷新与脱敏账号核验。
-- **Claude**：弹窗顶部预留切换入口，当前尚未接入，不会发起后台读取。
+- **DeepSeek（API 余额）**：显示可用总余额（如 `¥110.00` / `$12.50`）、充值与赠送明细及多币种余额；仅调用官方只读余额接口，不消耗模型额度，默认每 5 分钟自动刷新。
+- **Gemini（Antigravity 订阅）**：显示五小时与一周余量（如 `5h 75% · 22:29`）及独立额度组（如 Claude 与 GPT 模型）；默认每 15 分钟自动刷新，打开弹窗时按需更新。
+- **Codex（ChatGPT 订阅）**：支持五小时限额（`5h 72% · 22:29`）与仅周限额（`7d 86%`）；默认约每 5 分钟自动刷新，支持脱敏账号核验。
+- **Claude**：订阅分组下预留入口，当前尚未接入，不会发起后台读取。
+- **官方品牌图标**：四个品牌均配备 1x/2x Retina 透明底单色模板标识，自动适配浅/深色菜单栏。
 - 仅对当前选中的服务执行刷新与唤醒，支持登录时启动。
 
-百分比表示**剩余额度**，时间表示本地重置时刻。无需 Xcode 或自行编译。
+订阅制百分比表示**剩余额度**，时间表示本地重置时刻；API 余额保留服务端原始精度。无需 Xcode 或自行编译。
 
 ## 界面预览
 
 <img src="screenshots/menu.png" width="180" alt="实际菜单栏中的余量项">
 
-<p><img src="screenshots/gemini.png" width="310" alt="Gemini 五小时、一周与独立额度组"><img src="screenshots/dual.png" width="310" alt="Codex 五小时与一周额度详情"></p>
+<p><img src="screenshots/deepseek.png" width="310" alt="DeepSeek API 余额、明细与脱敏 Key"><img src="screenshots/gemini.png" width="310" alt="Gemini 五小时、一周与独立额度组"></p>
 
-<p><img src="screenshots/weekly.png" width="310" alt="Codex 仅周限额、版本与脱敏账号"></p>
+<p><img src="screenshots/dual.png" width="310" alt="Codex 五小时与一周额度详情"><img src="screenshots/weekly.png" width="310" alt="Codex 仅周限额、版本与脱敏账号"></p>
 
-以上是运行中的原生 App 视图截图，使用离线演示身份与额度；截图采用纯色底方便阅读，实际浮层使用系统材质，不是 HTML 原型。
+以上是运行中的原生 App 视图截图，使用离线演示身份与数据；截图采用纯色底方便阅读，实际浮层使用系统材质，不是 HTML 原型。
 
 ## 使用要求
 
 - Apple Silicon Mac，macOS 26 或更新版本。
+- **使用 DeepSeek API 余额**：准备有效的 DeepSeek API Key，在弹窗内粘贴保存即可（仅调用 `GET https://api.deepseek.com/user/balance`）。
 - **使用 Gemini（Antigravity）**：本机已安装并登录 `agy` CLI（要求 `1.1.11` 或更新版本，本机已验证 `1.5.16`）。
 - **使用 Codex**：安装官方 ChatGPT / Codex 桌面应用或 Codex CLI，并使用具有 Codex 权限的 **ChatGPT 账号登录**（不是 API Key 登录）。
 
-本机已验证 macOS 26.5.2、官方内附 Codex `0.154.0-alpha.6.2` 与 `agy 1.5.16`。其他机器、组件版本及套餐仍需试用反馈；是否有可显示的窗口以官方实际返回为准。
+本机已验证 macOS 26.5.2、官方内附 Codex `0.154.0-alpha.6.2`、`agy 1.5.16` 与 DeepSeek 官方余额接口。其他机器、组件版本及套餐仍需试用反馈。
 
 ## 安装与首次连接
 
-1. 下载附件 **`CodexUsage-0.1.2-macOS-arm64.zip`**，解压后将 `CodexUsage.app` 拖入“应用程序”。
-2. 打开本 App，点击菜单栏图标，在弹窗顶部切换 **Codex / Gemini / Claude**：
-   - **Gemini**：首次启动默认选中 Gemini。若终端已登录 `agy`，会自动读取余量；若尚未登录或刚完成登录，请在终端登录 `agy` 后点击“重新检查”。
-   - **Codex**：已有可用登录时会直接显示额度；否则点击“连接 Codex”，在官方浏览器流程中登录。点击眼睛按钮可显示完整邮箱，与官方应用的个人资料菜单核对。
+1. 下载附件 **`CodexUsage-0.1.3-macOS-arm64.zip`**，解压后将 `CodexUsage.app` 拖入“应用程序”。
+2. 打开本 App，点击菜单栏图标，在弹窗顶部**分组切换器**中选择服务：
+   - **API 余额 → DeepSeek**：点击“配置 API Key…”，在掩码输入框中粘贴 Key 并点击“保存并检查”，即刻显示余额与明细。
+   - **订阅额度 → Gemini**：首次启动默认选中 Gemini。若终端已登录 `agy`，会自动读取余量；否则在终端登录后点击“重新检查”。
+   - **订阅额度 → Codex**：已有可用登录时会直接显示额度；否则点击“连接 Codex”，在官方浏览器流程中登录。点击眼睛按钮可核对完整邮箱。
 
 请下载 Release 的 **App ZIP 附件**。`Source code (zip)` 和“Code → Download ZIP”仅包含本仓库的说明与截图，不是安装包。
 
@@ -64,7 +68,7 @@ codex login
 
 ## 重要：按住 Command（⌘）拖动菜单栏图标
 
-> **按住 Command（⌘），再用鼠标拖动菜单栏中的余量图标，就可以调整位置。**
+> **按住 Command（⌘），再用鼠标拖动菜单栏中的图标，就可以调整位置。**
 
 拖到靠近时钟、容易看到的位置后松开鼠标，再松开 Command，应用会记住位置。
 
@@ -83,40 +87,42 @@ codex login
 
 ## 账号与隐私
 
-- **Gemini 数据路径**：**本 App → 本机 `agy` → 官方服务**。仅通过 `agy` 只读报告获取额度，不读取、复制或刷新凭据；报告不包含账号邮箱，因此 Gemini 视图不显示账号行。
-- **Codex 数据路径**：**本 App → 本机官方 Codex 组件 → 官方服务**。读取的是 Codex 的 ChatGPT 账号限额，不是 API 余额或通用消息额度；详情默认对邮箱脱敏，点击眼睛按钮才显示完整邮箱，关闭详情、切到其他应用、重新连接或读取失败后会恢复脱敏。
-- 本 App 没有开发者后端，也没有内置遥测或自动上报；不主动将邮箱或额度写入磁盘，只保存菜单栏位置、当前所选服务及程序路径等偏好。
-- 密码和 token 均由各自官方组件管理。退出或卸载本 App 不会退出官方组件的共享账号。
+- **DeepSeek 数据路径**：**本 App → `https://api.deepseek.com/user/balance`**。仅调用只读余额接口，绝不调用推理/计费接口。API Key 仅保存在本机 `~/Library/Application Support/AIUsage/secrets.json`（POSIX 权限 `0600`，仅当前系统用户可读），不写入 `UserDefaults`，界面与日志仅显示脱敏前后缀（如 `sk-••••1234`），可随时在弹窗内一键更换或清除。
+- **Gemini 数据路径**：**本 App → 本机 `agy` → 官方服务**。仅通过 `agy` 只读报告获取额度，不读取、复制或刷新凭据；报告不包含账号邮箱，因此不显示账号行。
+- **Codex 数据路径**：**本 App → 本机官方 Codex 组件 → 官方服务**。详情默认对邮箱脱敏，点击眼睛按钮才显示完整邮箱，关闭详情、切到其他应用、重新连接或读取失败后会恢复脱敏。
+- 本 App 没有开发者后端，也没有内置遥测或自动上报。
 
 <details>
-<summary><strong>登录失败、账号不符或额度不一致怎么办？</strong></summary>
+<summary><strong>登录失败、Key 无效或数据不一致怎么办？</strong></summary>
+
+**DeepSeek：**
+- 若提示“请配置有效的 DeepSeek API Key”，请检查 Key 是否已过期或被吊销，点击“更换 API Key…”更新即可。
+- 账户若同时有人民币与美元余额，菜单栏优先展示非零主币种，详情页会完整列出所有币种及充值/赠送明细。
 
 **Gemini：**
 - 提示未登录或未找到 `agy` 时，请在终端确认已安装 `agy`（≥ 1.1.11）并完成登录，然后点击弹窗中的“重新检查”。
-- 仅在菜单栏切换到 Gemini 时才会刷新 Gemini 额度；切到其他服务不会在后台启动 `agy`。
 
 **Codex：**
-- 登录取消、超时或失效时，可以重新点击“连接 Codex”。取消连接只停止本次等待，不是注销官方账号。
-- 如果显示的邮箱不符，桌面用户可在对应官方应用的个人资料菜单退出并登录正确账号；CLI 用户可使用 `codex logout` 后再运行 `codex login`。完成外部登录后，退出并重新打开本 App。不要删除或上传 `auth.json` 来排障。
+- 登录取消、超时或失效时，可以重新点击“连接 Codex”。如果显示的邮箱不符，可在官方应用或通过 `codex logout && codex login` 切换后重启本 App。不要删除或上传 `auth.json` 来排障。
 
-断网时保留上次成功数据并显示异常标记，恢复后可手动刷新。截图分享前请保持账号脱敏。
+断网时保留上次成功数据并显示异常标记，恢复后可手动刷新。截图分享前请保持账号与 Key 脱敏。
 
 </details>
 
 ## 更新与卸载
 
-**更新：**在旧版弹窗中选择退出应用，下载新版 App 并替换“应用程序”中的旧副本，再打开。详情右上角可核对版本与构建号，例如 `v0.1.2 (3)`。保留原安装路径可沿用菜单栏位置与偏好；更新后请检查“登录时启动”，预览版可能再次出现系统拦截提示。
+**更新：**在旧版弹窗中选择退出应用，下载新版 App 并替换“应用程序”中的旧副本，再打开。详情右上角可核对版本与构建号，例如 `v0.1.3 (4)`。保留原安装路径可沿用菜单栏位置、已配置 API Key 与偏好；更新后请检查“登录时启动”。
 
-**回退：**退出当前版本，从 Releases 下载旧版，在同一位置替换后打开。不同版本的偏好兼容性尚未全面验证。
+**回退：**退出当前版本，从 Releases 下载旧版，在同一位置替换后打开。
 
-**卸载：**先关闭“登录时启动”（若设置失败，到系统设置的登录项中确认），然后退出 App，将 App 移到废纸篓。关闭详情窗口本身不会退出后台。卸载本工具不需要删除官方 Codex 组件、`agy` 或它们的登录凭据。
+**卸载：**先关闭“登录时启动”，然后退出 App，将 App 移到废纸篓；如配置过 API Key，可先在弹窗中点击“清除 API Key”或删除 `~/Library/Application Support/AIUsage/`。卸载本工具不需要删除官方 Codex 组件、`agy` 或它们的登录凭据。
 
 ## 反馈问题
 
-在 [Issues](https://github.com/kale2222/CodexUsage/issues) 中提供：App 版本、macOS／芯片、官方组件名称与版本、首次使用还是更新后发生、操作步骤、错误提示及脱敏截图。
+在 [Issues](https://github.com/kale2222/CodexUsage/issues) 中提供：App 版本、macOS／芯片、相关组件版本、操作步骤、错误提示及脱敏截图。
 
-**不要提交密码、token、`auth.json` 或完整授权 URL。** 本版仍为预览版，另一台全新 Mac 的首次安装和登录、长期睡眠／自启行为尚待进一步验证。
+**不要提交 API Key、密码、token、`auth.json` 或完整授权 URL。**
 
 ---
 
-本仓库仅提供 App、使用说明和截图，不公开应用源码。非 OpenAI / Google / Anthropic 官方项目；相关图形标识归各自版权方所有。
+本仓库仅提供 App、使用说明和截图，不公开应用源码。非 OpenAI / Google / Anthropic / DeepSeek 官方项目；相关图形标识归各自版权方所有。
